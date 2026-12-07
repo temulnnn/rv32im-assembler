@@ -1,0 +1,26 @@
+; rvasm listing  — pdf_listing.s
+; .text 00010000 (44 B)  .data 00010030 (4 B)  .bss 00010040 (0 B)
+
+00010000  00040137     lui sp, 0x40                    _start: li     sp, _stack_top
+00010004  00010113     addi sp, sp, 0
+00010008  FF2002B7     lui t0, 0xFF200                 li    t0, LEDR
+0001000C  00028293     addi t0, t0, 0
+00010010  00000317     auipc t1, 0x0                   la    t1, count
+00010014  02030313     addi t1, t1, 32
+00010018  00032383     lw t2, 0(t1)                    loop:   lw    t2, 0(t1)
+0001001C  00138393     addi t2, t2, 1                  addi t2, t2, 1
+00010020  00732023     sw t2, 0(t1)                    sw    t2, 0(t1)
+00010024  0072A023     sw t2, 0(t0)                    sw    t2, 0(t0)
+00010028  FF1FF06F     jal x0, -16                     j     loop
+00010030  00 00 00 00                                  count:  .word 0
+
+SYMBOLS
+_start               00010000 T G
+loop                 00010018 T
+count                00010030 D
+LEDR                 FF200000 =
+TEXT_START           00010000 (predefined)
+_stack_top           00040000 (predefined)
+_data_start          00010030 (predefined)
+_bss_start           00010040 (predefined)
+_bss_end             00010040 (predefined)
